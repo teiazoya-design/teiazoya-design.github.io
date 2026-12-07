@@ -1,1 +1,0 @@
-# teiazoya-design.github.io
