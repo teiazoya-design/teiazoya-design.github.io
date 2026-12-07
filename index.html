@@ -1,0 +1,726 @@
+```html
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Хроно-квест: Спадкоємці Риму — Тест для 6 класу</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --gold-primary: #d97706;
+            --gold-light: #fbbf24;
+            --navy-dark: #0f172a;
+            --parchment: #fdf8ed;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: radial-gradient(circle at top right, #1e293b, #0f172a 70%);
+            min-height: 100vh;
+            color: #1e293b;
+        }
+
+        .font-medieval {
+            font-family: 'Cinzel', serif;
+        }
+
+        .parchment-card {
+            background-color: #fdf8ed;
+            background-image: 
+                radial-gradient(rgba(217, 119, 6, 0.06) 1px, transparent 0),
+                linear-gradient(to bottom, rgba(255, 255, 255, 0.8), rgba(245, 235, 214, 0.9));
+            background-size: 20px 20px, 100% 100%;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5), inset 0 0 0 2px rgba(217, 119, 6, 0.3);
+        }
+
+        .gold-border {
+            border: 2px solid #d97706;
+        }
+
+        .btn-gold {
+            background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%);
+            box-shadow: 0 4px 15px rgba(217, 119, 6, 0.4);
+            transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .btn-gold:hover:not(:disabled) {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(245, 158, 11, 0.55);
+            filter: brightness(1.05);
+        }
+
+        .btn-gold:active:not(:disabled) {
+            transform: translateY(0);
+        }
+
+        .option-btn {
+            transition: all 0.2s ease;
+            border: 2px solid #e2d5b7;
+            background-color: #fffdf9;
+        }
+
+        .option-btn:hover:not(:disabled) {
+            border-color: #d97706;
+            background-color: #fef3c7;
+            transform: translateX(4px);
+        }
+
+        .option-correct {
+            background-color: #dcfce7 !important;
+            border-color: #16a34a !important;
+            color: #14532d !important;
+            box-shadow: 0 0 0 3px rgba(22, 163, 74, 0.2);
+        }
+
+        .option-wrong {
+            background-color: #fee2e2 !important;
+            border-color: #dc2626 !important;
+            color: #7f1d1d !important;
+            box-shadow: 0 0 0 3px rgba(220, 38, 38, 0.2);
+        }
+
+        @keyframes fadeInSlide {
+            from {
+                opacity: 0;
+                transform: translateY(12px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .animate-fade-in {
+            animation: fadeInSlide 0.35s ease-out forwards;
+        }
+
+        @keyframes pulseGlow {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+
+        .badge-glow {
+            animation: pulseGlow 2.5s infinite ease-in-out;
+        }
+    </style>
+</head>
+<body class="flex items-center justify-center p-3 sm:p-6">
+
+    <!-- Головний контейнер гри -->
+    <main class="w-full max-w-2xl mx-auto">
+
+        <!-- ЕКРАН 1: СТАРТОВИЙ -->
+        <section id="start-screen" class="parchment-card rounded-3xl p-6 sm:p-10 text-center animate-fade-in">
+            <div class="inline-flex items-center justify-center w-20 h-20 rounded-2xl bg-amber-100 border-2 border-amber-500 text-4xl mb-4 shadow-md badge-glow">
+                👑
+            </div>
+            
+            <p class="text-xs sm:text-sm font-bold uppercase tracking-widest text-amber-700 mb-1">
+                Всесвітня історія • 6 клас • § 10
+            </p>
+            <h1 class="font-medieval text-2xl sm:text-4xl font-extrabold text-slate-900 mb-3 leading-tight">
+                Хроно-квест:<br><span class="text-amber-700">Спадкоємці Риму</span>
+            </h1>
+            <p class="text-slate-600 text-sm sm:text-base max-w-lg mx-auto mb-6">
+                Вирушай у подорож сторінками Середньовіччя! Перевір свої знання про <strong>Варварські королівства</strong> та величну <strong>Візантійську імперію</strong>.
+            </p>
+
+            <!-- Правила гри -->
+            <div class="grid grid-cols-3 gap-2 sm:gap-4 bg-amber-50/90 border border-amber-200 rounded-2xl p-3 sm:p-4 mb-6 text-center">
+                <div class="p-2">
+                    <div class="text-xl sm:text-2xl mb-1">📜</div>
+                    <div class="font-bold text-slate-800 text-sm sm:text-base">12 запитань</div>
+                    <div class="text-xs text-slate-500">за § 10.1 та 10.2</div>
+                </div>
+                <div class="p-2 border-x border-amber-200">
+                    <div class="text-xl sm:text-2xl mb-1">⚔️</div>
+                    <div class="font-bold text-slate-800 text-sm sm:text-base">2 рівні</div>
+                    <div class="text-xs text-slate-500">по 6 випробувань</div>
+                </div>
+                <div class="p-2">
+                    <div class="text-xl sm:text-2xl mb-1">🏆</div>
+                    <div class="font-bold text-slate-800 text-sm sm:text-base">100 балів</div>
+                    <div class="text-xs text-slate-500">за вірну відповідь</div>
+                </div>
+            </div>
+
+            <!-- Поле імені -->
+            <div class="max-w-sm mx-auto mb-6 text-left">
+                <label for="player-name" class="block text-xs font-semibold uppercase tracking-wider text-slate-600 mb-1.5 ml-1">
+                    Ім'я мандрівника (необов'язково):
+                </label>
+                <input 
+                    type="text" 
+                    id="player-name" 
+                    maxlength="25"
+                    placeholder="Наприклад: Олександр або Софія"
+                    class="w-full px-4 py-3 rounded-xl border-2 border-amber-300 bg-white text-slate-800 placeholder-slate-400 focus:outline-none focus:border-amber-600 transition text-sm sm:text-base"
+                >
+            </div>
+
+            <!-- Кнопка старту -->
+            <button 
+                id="start-btn"
+                class="btn-gold w-full sm:w-auto px-10 py-4 rounded-2xl text-white font-bold text-base sm:text-lg tracking-wide cursor-pointer inline-flex items-center justify-center gap-2"
+            >
+                <span>Почати гру</span>
+                <span>➔</span>
+            </button>
+        </section>
+
+        <!-- ЕКРАН 2: ІГРОВИЙ ПРОЦЕС -->
+        <section id="quiz-screen" class="hidden parchment-card rounded-3xl p-5 sm:p-8 animate-fade-in">
+            <!-- Верхня панель: Рівень та Бали -->
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-4 pb-3 border-b border-amber-200/80">
+                <span id="level-badge" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs sm:text-sm font-bold bg-amber-100 text-amber-900 border border-amber-300">
+                    🛡️ Рівень 1: Варварські королівства
+                </span>
+                <div class="flex items-center gap-3">
+                    <span class="text-xs sm:text-sm font-semibold text-slate-600">
+                        Питання <strong id="question-counter" class="text-slate-900">1</strong> з 12
+                    </span>
+                    <span class="inline-flex items-center gap-1 px-3 py-1 rounded-full text-xs sm:text-sm font-bold bg-slate-800 text-amber-400 shadow-sm">
+                        🪙 <span id="score-display">0</span>
+                    </span>
+                </div>
+            </div>
+
+            <!-- Прогрес-бар -->
+            <div class="w-full h-2.5 bg-amber-200/70 rounded-full overflow-hidden mb-6">
+                <div id="progress-bar" class="h-full bg-gradient-to-r from-amber-500 to-amber-600 transition-all duration-500 rounded-full" style="width: 8.33%"></div>
+            </div>
+
+            <!-- Текст запитання -->
+            <div id="question-container" class="animate-fade-in">
+                <h2 id="question-text" class="text-lg sm:text-xl font-bold text-slate-900 leading-snug mb-6">
+                    Запитання завантажується...
+                </h2>
+
+                <!-- Варіанти відповідей -->
+                <div id="options-container" class="space-y-3 mb-6">
+                    <!-- Кнопки додаються через JS -->
+                </div>
+
+                <!-- Блок пояснення (з'являється після відповіді) -->
+                <div id="feedback-box" class="hidden rounded-2xl p-4 mb-6 border text-sm sm:text-base transition-all">
+                    <div class="flex items-start gap-3">
+                        <span id="feedback-icon" class="text-2xl leading-none mt-0.5">💡</span>
+                        <div>
+                            <p id="feedback-title" class="font-bold mb-1"></p>
+                            <p id="feedback-explanation" class="text-slate-700 leading-relaxed"></p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Кнопка "Далі" -->
+                <div class="flex justify-end">
+                    <button 
+                        id="next-btn" 
+                        class="hidden btn-gold w-full sm:w-auto px-8 py-3.5 rounded-xl text-white font-bold text-base cursor-pointer inline-flex items-center justify-center gap-2"
+                    >
+                        <span id="next-btn-text">Наступне запитання</span>
+                        <span>➔</span>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- ЕКРАН 3: РЕЗУЛЬТАТИ -->
+        <section id="result-screen" class="hidden parchment-card rounded-3xl p-6 sm:p-10 text-center animate-fade-in">
+            <div id="result-trophy" class="inline-flex items-center justify-center w-24 h-24 rounded-full bg-amber-100 border-4 border-amber-400 text-5xl mb-4 shadow-lg">
+                🏆
+            </div>
+
+            <h2 id="result-greeting" class="font-medieval text-2xl sm:text-3xl font-extrabold text-slate-900 mb-2">
+                Квест завершено!
+            </h2>
+            <p class="text-slate-600 text-sm sm:text-base mb-6">
+                Ось твої підсумки подорожі сторінками параграфа 10:
+            </p>
+
+            <!-- Картка з балами та оцінкою -->
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 sm:gap-4 mb-6">
+                <div class="bg-white/90 border-2 border-amber-200 rounded-2xl p-4">
+                    <div class="text-xs font-bold uppercase tracking-wider text-slate-500 mb-1">Набрані бали</div>
+                    <div class="text-2xl sm:text-3xl font-extrabold text-amber-600">
+                        <span id="final-score">0</span> <span class="text-base font-semibold text-slate-400">/ 1200</span>
+                    </div>
+                </div>
+                <div class="bg-white/90 border-2 border-amber-200 rounded-2xl p-4">
+                    <div class="text-xs font-bold uppercase tracking-wider text-slate-500 mb-1">Оцінка (12-бальна)</div>
+                    <div class="text-2xl sm:text-3xl font-extrabold text-emerald-600">
+                        <span id="final-grade">0</span> <span class="text-base font-semibold text-slate-400">балів</span>
+                    </div>
+                </div>
+                <div class="bg-amber-50 border-2 border-amber-400 rounded-2xl p-4 flex flex-col justify-center">
+                    <div class="text-xs font-bold uppercase tracking-wider text-amber-800 mb-1">Твоє звання</div>
+                    <div id="final-rank" class="text-base sm:text-lg font-extrabold text-slate-900 leading-tight">
+                        Магістр історії
+                    </div>
+                </div>
+            </div>
+
+            <!-- Коментар до результату -->
+            <p id="rank-description" class="text-slate-700 bg-amber-100/60 border border-amber-200 rounded-xl p-3.5 text-sm sm:text-base max-w-lg mx-auto mb-6">
+                Блискучий результат!
+            </p>
+
+            <!-- Кнопки дій -->
+            <div class="flex flex-col sm:flex-row items-center justify-center gap-3">
+                <button 
+                    id="restart-btn"
+                    class="btn-gold w-full sm:w-auto px-8 py-3.5 rounded-xl text-white font-bold text-base cursor-pointer inline-flex items-center justify-center gap-2"
+                >
+                    <span>🔄</span>
+                    <span>Зіграти ще раз</span>
+                </button>
+                <button 
+                    id="review-btn"
+                    class="hidden w-full sm:w-auto px-6 py-3.5 rounded-xl border-2 border-slate-300 bg-white hover:bg-slate-50 text-slate-700 font-bold text-base cursor-pointer inline-flex items-center justify-center gap-2 transition"
+                >
+                    <span>📋</span>
+                    <span>Показати розбір помилок (<span id="mistakes-count">0</span>)</span>
+                </button>
+            </div>
+
+            <!-- Секція розбору помилок -->
+            <div id="mistakes-section" class="hidden mt-8 text-left border-t-2 border-amber-200 pt-6 animate-fade-in">
+                <h3 class="font-bold text-lg text-slate-900 mb-4 flex items-center gap-2">
+                    <span>📖</span> Робота над помилками:
+                </h3>
+                <div id="mistakes-list" class="space-y-4">
+                    <!-- Картки помилок додаються динамічно -->
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <script>
+        // База запитань за параграфом 10 (пункти 10.1 та 10.2)
+        const quizData = [
+            // Рівень 1: Варварські королівства (Пункт 10.1)
+            {
+                level: 1,
+                levelTitle: "🛡️ Рівень 1: Варварські королівства",
+                question: "Як називали держави, створені неримськими народами на території Західної Римської імперії в умовах її розпаду в V столітті?",
+                options: [
+                    "Морськими республіками",
+                    "Варварськими королівствами",
+                    "Імперіями Сходу"
+                ],
+                correct: 1,
+                explanation: "Саме так називали ці держави, а влада в них належала колишнім вождям племен — королям."
+            },
+            {
+                level: 1,
+                levelTitle: "🛡️ Рівень 1: Варварські королівства",
+                question: "Яке з перелічених королівств стало найпотужнішим серед варварських держав і проіснувало найдовше (418–718 роки) зі столицями в Тулузі, Нарбонні, Барселоні та Толедо?",
+                options: [
+                    "Королівство вестготів",
+                    "Королівство вандалів",
+                    "Королівство лангобардів"
+                ],
+                correct: 0,
+                explanation: "Королівство вестготів проіснувало три століття і було знищене в результаті арабських завоювань Піренейського півострова."
+            },
+            {
+                level: 1,
+                levelTitle: "🛡️ Рівень 1: Варварські королівства",
+                question: "Яке варварське королівство, засноване Хлодвігом у 481 році, не було знищене арабами й стало основою для зростання Франкського королівства та імперії?",
+                options: [
+                    "Королівство бургундів",
+                    "Королівство франків",
+                    "Королівство остготів"
+                ],
+                correct: 1,
+                explanation: "Франки, на відміну від багатьох інших варварів, від самого початку прийняли християнство в його справжньому, ортодоксальному вигляді, а не аріанство."
+            },
+            {
+                level: 1,
+                levelTitle: "🛡️ Рівень 1: Варварські королівства",
+                question: "Якою подією й роком позначено кінець епохи варварських королівств у Європі?",
+                options: [
+                    "Підписанням Верденського договору у 843 році",
+                    "Битвою при Пуатьє у 732 році",
+                    "Проголошенням Карла Великого королем франків імператором у 800 році"
+                ],
+                correct: 2,
+                explanation: "Зростання Франкського королівства й перетворення його на імперію у 800 році поклало край епосі варварських королівств."
+            },
+            {
+                level: 1,
+                levelTitle: "🛡️ Рівень 1: Варварські королівства",
+                question: "Як називали збірки законів, які згодом уклали завойовники, пристосувавши до своїх потреб племінний лад, римський устрій і законодавство?",
+                options: [
+                    "Велика хартія вольностей",
+                    "Варварські правди",
+                    "Аріанські кодекси"
+                ],
+                correct: 1,
+                explanation: "У сфері релігії завойовники часто відступили від аріанства, а їхні закони — «варварські правди» — поєднували давні звичаї з римськими традиціями."
+            },
+            {
+                level: 1,
+                levelTitle: "🛡️ Рівень 1: Варварські королівства",
+                question: "Який документ 1215 року є показовим свідченням того, що в Середньовіччі право на захист і гарантію прав / привілеїв сприймалося як протилежність сліпій покорі?",
+                options: [
+                    "Верденський договір",
+                    "Англійська Велика хартія вольностей",
+                    "Нікейський символ віри"
+                ],
+                correct: 1,
+                explanation: "Англійська Велика хартія вольностей 1215 року засвідчила, що в Середньовіччі свобода пов'язувалася з правами та привілеями конкретної соціальної групи чи стану."
+            },
+
+            // Рівень 2: Візантійська імперія (Пункт 10.2)
+            {
+                level: 2,
+                levelTitle: "🏛️ Рівень 2: Візантійська імперія",
+                question: "Як самі жителі Візантійської імперії (395–1453 рр.) називали свою державу?",
+                options: [
+                    "Священна Римська імперія",
+                    "Імперія Ромеїв (або Романією)",
+                    "Східне Франкське царство"
+                ],
+                correct: 1,
+                explanation: "Жителі називали її царством Ромеїв (або Романією). Поняття «Візантійська імперія» з'явилося значно пізніше — у працях істориків XVI століття."
+            },
+            {
+                level: 2,
+                levelTitle: "🏛️ Рівень 2: Візантійська імперія",
+                question: "На місці якого невеликого поселення було розбудовано нову столицю Римської імперії — Константинополь?",
+                options: [
+                    "Равенни",
+                    "Візантія",
+                    "Нікеї"
+                ],
+                correct: 1,
+                explanation: "Нову столицю Римської імперії — Константинополь — розбудували на місці невеликого поселення Візантій."
+            },
+            {
+                level: 2,
+                levelTitle: "🏛️ Рівень 2: Візантійська імперія",
+                question: "Який візантійський імператор (527–565 роки) провів масштабну завойовницьку політику, прагнучи відновити Римську імперію, та заклав основи сучасного права?",
+                options: [
+                    "Карл Мартел",
+                    "Хлодвіг",
+                    "Юстиніан I"
+                ],
+                correct: 2,
+                explanation: "За правління Юстиніана I було створено збірник законів, що свідчить про багатство римського спадку, а сам імператор розпорядився щодо спеціальної підготовки правників."
+            },
+            {
+                level: 2,
+                levelTitle: "🏛️ Рівень 2: Візантійська імперія",
+                question: "Якою була державна мова Візантії від VII століття і до кінця існування імперії?",
+                options: [
+                    "Латинська",
+                    "Грецька",
+                    "Арабська"
+                ],
+                correct: 1,
+                explanation: "Спочатку державною була латинська мова, але від VII століття й до кінця існування імперії утвердилася грецька, а грецьке населення відігравало провідну роль в економіці, політиці та культурі."
+            },
+            {
+                level: 2,
+                levelTitle: "🏛️ Рівень 2: Візантійська імперія",
+                question: "Яка держава, утворена в IX столітті, виникла серед тих, що підривали гегемонію Візантії?",
+                options: [
+                    "Русь",
+                    "Королівство вестготів",
+                    "Франкська імперія"
+                ],
+                correct: 0,
+                explanation: "Зусібіч виникали держави, котрі підривали гегемонію Візантії, і серед них була Русь, утворена в IX столітті."
+            },
+            {
+                level: 2,
+                levelTitle: "🏛️ Рівень 2: Візантійська імперія",
+                question: "Під ударами яких сил розпалася та загинула Візантійська імперія?",
+                options: [
+                    "Лише вандалів і лангобардів",
+                    "Хрестоносців, а згодом турків-сельджуків і турків-османів",
+                    "Лише франків і бургундів"
+                ],
+                correct: 1,
+                explanation: "Період невизначеності змінився розпадом імперії під ударами хрестоносців і загибеллю під тиском турків-сельджуків і турків-османів у 1453 році."
+            }
+        ];
+
+        // Стан гри
+        let currentQuestionIndex = 0;
+        let score = 0;
+        let correctCount = 0;
+        let playerName = "";
+        let userMistakes = [];
+        let answered = false;
+
+        const letters = ["А", "Б", "В"];
+
+        // DOM елементи
+        const startScreen = document.getElementById("start-screen");
+        const quizScreen = document.getElementById("quiz-screen");
+        const resultScreen = document.getElementById("result-screen");
+
+        const playerNameInput = document.getElementById("player-name");
+        const startBtn = document.getElementById("start-btn");
+        const nextBtn = document.getElementById("next-btn");
+        const nextBtnText = document.getElementById("next-btn-text");
+        const restartBtn = document.getElementById("restart-btn");
+        const reviewBtn = document.getElementById("review-btn");
+
+        const levelBadge = document.getElementById("level-badge");
+        const questionCounter = document.getElementById("question-counter");
+        const scoreDisplay = document.getElementById("score-display");
+        const progressBar = document.getElementById("progress-bar");
+        const questionContainer = document.getElementById("question-container");
+        const questionText = document.getElementById("question-text");
+        const optionsContainer = document.getElementById("options-container");
+
+        const feedbackBox = document.getElementById("feedback-box");
+        const feedbackIcon = document.getElementById("feedback-icon");
+        const feedbackTitle = document.getElementById("feedback-title");
+        const feedbackExplanation = document.getElementById("feedback-explanation");
+
+        // Запуск гри
+        startBtn.addEventListener("click", () => {
+            playerName = playerNameInput.value.trim();
+            currentQuestionIndex = 0;
+            score = 0;
+            correctCount = 0;
+            userMistakes = [];
+            scoreDisplay.textContent = "0";
+
+            startScreen.classList.add("hidden");
+            resultScreen.classList.add("hidden");
+            quizScreen.classList.remove("hidden");
+
+            renderQuestion();
+        });
+
+        // Дозволити старт натисканням Enter у полі імені
+        playerNameInput.addEventListener("keypress", (e) => {
+            if (e.key === "Enter") {
+                startBtn.click();
+            }
+        });
+
+        // Відображення поточного запитання
+        function renderQuestion() {
+            answered = false;
+            const currentQ = quizData[currentQuestionIndex];
+
+            // Перезапуск анімації картки питання
+            questionContainer.classList.remove("animate-fade-in");
+            void questionContainer.offsetWidth;
+            questionContainer.classList.add("animate-fade-in");
+
+            // Оновлення шапки та прогресу
+            levelBadge.textContent = currentQ.levelTitle;
+            if (currentQ.level === 2) {
+                levelBadge.className = "inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs sm:text-sm font-bold bg-indigo-100 text-indigo-900 border border-indigo-300";
+            } else {
+                levelBadge.className = "inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs sm:text-sm font-bold bg-amber-100 text-amber-900 border border-amber-300";
+            }
+
+            questionCounter.textContent = currentQuestionIndex + 1;
+            const progressPercent = ((currentQuestionIndex + 1) / quizData.length) * 100;
+            progressBar.style.width = `${progressPercent}%`;
+
+            // Текст запитання
+            questionText.textContent = `${currentQuestionIndex + 1}. ${currentQ.question}`;
+
+            // Сховати пояснення та кнопку "Далі"
+            feedbackBox.classList.add("hidden");
+            nextBtn.classList.add("hidden");
+
+            // Генерація варіантів відповіді
+            optionsContainer.innerHTML = "";
+            currentQ.options.forEach((optionText, idx) => {
+                const btn = document.createElement("button");
+                btn.type = "button";
+                btn.className = "option-btn w-full text-left p-3.5 sm:p-4 rounded-2xl flex items-center gap-3.5 cursor-pointer group";
+                btn.innerHTML = `
+                    <span class="flex-shrink-0 w-9 h-9 rounded-xl bg-amber-100 group-hover:bg-amber-500 group-hover:text-white text-amber-900 font-bold flex items-center justify-center transition text-sm sm:text-base border border-amber-300">
+                        ${letters[idx]}
+                    </span>
+                    <span class="font-medium text-slate-800 text-sm sm:text-base leading-snug">
+                        ${optionText}
+                    </span>
+                `;
+                btn.addEventListener("click", () => handleAnswer(idx, btn));
+                optionsContainer.appendChild(btn);
+            });
+        }
+
+        // Обробка вибору відповіді
+        function handleAnswer(selectedIndex, selectedBtn) {
+            if (answered) return;
+            answered = true;
+
+            const currentQ = quizData[currentQuestionIndex];
+            const allOptionBtns = optionsContainer.querySelectorAll("button");
+            const isCorrect = selectedIndex === currentQ.correct;
+
+            // Блокуємо всі кнопки та підсвічуємо правильну/неправильну
+            allOptionBtns.forEach((btn, idx) => {
+                btn.disabled = true;
+                btn.classList.remove("hover:translate-x-1");
+                const badge = btn.querySelector("span:first-child");
+
+                if (idx === currentQ.correct) {
+                    btn.classList.add("option-correct");
+                    badge.className = "flex-shrink-0 w-9 h-9 rounded-xl bg-emerald-600 text-white font-bold flex items-center justify-center text-sm sm:text-base";
+                } else if (idx === selectedIndex && !isCorrect) {
+                    btn.classList.add("option-wrong");
+                    badge.className = "flex-shrink-0 w-9 h-9 rounded-xl bg-red-600 text-white font-bold flex items-center justify-center text-sm sm:text-base";
+                }
+            });
+
+            // Оновлення рахунку та показ історичної довідки
+            if (isCorrect) {
+                score += 100;
+                correctCount++;
+                scoreDisplay.textContent = score;
+
+                feedbackBox.className = "rounded-2xl p-4 mb-6 border bg-emerald-50/90 border-emerald-300 text-sm sm:text-base animate-fade-in";
+                feedbackIcon.textContent = "✅";
+                feedbackTitle.textContent = "Правильно! +100 балів";
+                feedbackTitle.className = "font-bold mb-1 text-emerald-800";
+            } else {
+                userMistakes.push({
+                    number: currentQuestionIndex + 1,
+                    question: currentQ.question,
+                    userAnswer: `${letters[selectedIndex]}) ${currentQ.options[selectedIndex]}`,
+                    correctAnswer: `${letters[currentQ.correct]}) ${currentQ.options[currentQ.correct]}`,
+                    explanation: currentQ.explanation
+                });
+
+                feedbackBox.className = "rounded-2xl p-4 mb-6 border bg-rose-50/90 border-rose-300 text-sm sm:text-base animate-fade-in";
+                feedbackIcon.textContent = "❌";
+                feedbackTitle.textContent = `Помилка! Правильна відповідь: ${letters[currentQ.correct]}`;
+                feedbackTitle.className = "font-bold mb-1 text-rose-800";
+            }
+
+            feedbackExplanation.textContent = currentQ.explanation;
+            feedbackBox.classList.remove("hidden");
+
+            // Налаштування кнопки переходу
+            if (currentQuestionIndex < quizData.length - 1) {
+                nextBtnText.textContent = "Далі";
+            } else {
+                nextBtnText.textContent = "Завершити квест";
+            }
+            nextBtn.classList.remove("hidden");
+        }
+
+        // Перехід до наступного питання або результатів
+        nextBtn.addEventListener("click", () => {
+            currentQuestionIndex++;
+            if (currentQuestionIndex < quizData.length) {
+                renderQuestion();
+            } else {
+                showResults();
+            }
+        });
+
+        // Показ екрану результатів
+        function showResults() {
+            quizScreen.classList.add("hidden");
+            resultScreen.classList.remove("hidden");
+
+            const greetingEl = document.getElementById("result-greeting");
+            const trophyEl = document.getElementById("result-trophy");
+            const finalScoreEl = document.getElementById("final-score");
+            const finalGradeEl = document.getElementById("final-grade");
+            const finalRankEl = document.getElementById("final-rank");
+            const rankDescEl = document.getElementById("rank-description");
+            const mistakesSection = document.getElementById("mistakes-section");
+
+            // Сховати блок помилок при повторному показі результатів
+            mistakesSection.classList.add("hidden");
+
+            if (playerName) {
+                greetingEl.textContent = `Вітаємо, ${playerName}!`;
+            } else {
+                greetingEl.textContent = "Хроно-квест завершено!";
+            }
+
+            finalScoreEl.textContent = score;
+            // Оцінка у 12-бальній системі (мінімум 1 бал за участь, якщо 0 правильних, або точна кількість правильних відповідей)
+            finalGradeEl.textContent = correctCount === 0 ? 1 : correctCount;
+
+            // Визначення звання за балами
+            if (score <= 400) {
+                trophyEl.textContent = "📜";
+                finalRankEl.textContent = "Новачок літопису";
+                rankDescEl.textContent = "Гарний початок! Варто ще раз перечитати пункти 10.1 та 10.2 підручника, щоб закріпити дати й назви держав, і спробувати знову.";
+            } else if (score <= 800) {
+                trophyEl.textContent = "⚔️";
+                finalRankEl.textContent = "Дослідник Середньовіччя";
+                rankDescEl.textContent = "Впевнені знання! Ти добре орієнтуєшся в історії Варварських королівств та Візантії, залишилося уточнити кілька деталей.";
+            } else {
+                trophyEl.textContent = "👑";
+                finalRankEl.textContent = "Магістр історії";
+                rankDescEl.textContent = "Блискучий результат! Ти чудово знаєш спадкоємців Риму та події раннього Середньовіччя.";
+            }
+
+            // Налаштування кнопки розбору помилок
+            if (userMistakes.length > 0) {
+                document.getElementById("mistakes-count").textContent = userMistakes.length;
+                reviewBtn.classList.remove("hidden");
+                renderMistakes();
+            } else {
+                reviewBtn.classList.add("hidden");
+            }
+        }
+
+        // Формування списку помилок
+        function renderMistakes() {
+            const mistakesList = document.getElementById("mistakes-list");
+            mistakesList.innerHTML = "";
+
+            userMistakes.forEach((item) => {
+                const card = document.createElement("div");
+                card.className = "bg-white border border-amber-200 rounded-2xl p-4 shadow-sm";
+                card.innerHTML = `
+                    <p class="font-bold text-slate-900 text-sm sm:text-base mb-2">
+                        <span class="text-amber-700">Запитання №${item.number}:</span> ${item.question}
+                    </p>
+                    <div class="space-y-1 text-xs sm:text-sm mb-2">
+                        <p class="text-red-700 bg-red-50 px-2.5 py-1 rounded-lg">
+                            <strong>Твоя відповідь:</strong> ${item.userAnswer}
+                        </p>
+                        <p class="text-emerald-800 bg-emerald-50 px-2.5 py-1 rounded-lg">
+                            <strong>Правильна відповідь:</strong> ${item.correctAnswer}
+                        </p>
+                    </div>
+                    <p class="text-slate-600 text-xs sm:text-sm italic">
+                        💡 ${item.explanation}
+                    </p>
+                `;
+                mistakesList.appendChild(card);
+            });
+        }
+
+        // Показати / приховати розбір помилок
+        reviewBtn.addEventListener("click", () => {
+            const mistakesSection = document.getElementById("mistakes-section");
+            mistakesSection.classList.toggle("hidden");
+            if (!mistakesSection.classList.contains("hidden")) {
+                mistakesSection.scrollIntoView({ behavior: "smooth", block: "start" });
+            }
+        });
+
+        // Перезапуск гри
+        restartBtn.addEventListener("click", () => {
+            resultScreen.classList.add("hidden");
+            startScreen.classList.remove("hidden");
+        });
+    </script>
+</body>
+</html>
+```
